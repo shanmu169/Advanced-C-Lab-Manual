@@ -16,12 +16,36 @@ Else
  
 Program:
 
-//type your code here
+~~~
+#include <stdio.h>
+
+struct eligible {
+    int age;
+    char n[50];
+};
+
+int main() {
+    struct eligible e;
+
+    scanf("%d", &e.age);
+    scanf("%s", e.n);
+    printf("Age:%d\n", e.age);
+    printf("Name:%s", e.n);
+    printf("vaccine:%d\n", e.age);
+    if (e.age <= 6) {
+        printf("eligibility:no\n");
+    } else {
+        printf("eligibility:yes\n");
+    }
+    return 0;
+}
+~~~
 
 
 Output:
 
-//paste your output here
+<img width="568" height="134" alt="725354097-be12b561-b5b2-489c-8f02-18c6c88df82e" src="https://github.com/user-attachments/assets/b0b4b4f9-d6ca-47b4-b291-e52bf0291f95" />
+
 
 
 Result:
@@ -44,7 +68,26 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+#include<stdio.h>
+
+struct numbers{
+    int a;
+    int b;
+}n;
+
+int add(struct numbers n);
+
+int main(){
+    scanf("%d %d ",&n.a,&n.b);
+    printf("%d",add(n));
+}
+
+int add(struct numbers n){
+    return n.a+n.b;
+}
+~~~
+
 
 
 
@@ -52,7 +95,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="259" height="298" alt="725355349-dc45c10d-81d2-4945-8630-1cf55c91c9b7" src="https://github.com/user-attachments/assets/3237d10f-f0f2-4222-b2ca-4aefd3921471" />
 
 
 
@@ -86,16 +129,30 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+~~~
+#include <stdio.h>
+int main(){
+    FILE *file;
+    char a[100];
+    scanf("%s", a);
+    file = fopen(a, "w");
+    printf("%s File Created Successfully\n", a);
+    printf("%s File Opened\n" ,a); 
+    fclose(file);
+    printf("%s File Closed" ,a); 
+}
 
+
+~~~
 
 
 
 Output:
 
 
-//paste your output here
 
+
+<img width="935" height="312" alt="725356240-61a83093-5ad1-4524-96f8-661845e4cc23" src="https://github.com/user-attachments/assets/382d4ea1-d8fd-49e2-bae7-22c48d6421f2" />
 
 
 
@@ -133,7 +190,23 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+~~~
+#include <stdio.h> 
+
+int main(){
+    FILE *p;
+    char name[20]; 
+    int num;
+    char text[50]; 
+    scanf("%s%d",name,&num); 
+    p=fopen("name","w"); 
+    printf("%s Opened",name); 
+    for(int i=0;i<num;i++){
+        scanf("%s",text); fputs(text,p);
+    }
+    printf("\nData added Successfully");
+}
+~~~
 
 
 
@@ -141,7 +214,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="640" height="296" alt="725356886-7d95bec3-b22f-426b-9cd4-1ba4e29a3a84" src="https://github.com/user-attachments/assets/ae83f31e-107e-4c5b-917e-17fd72573acf" />
+
 
 
 
@@ -158,7 +232,7 @@ Ex No 5 : C PROGRAM TO DISPLAY STUDENT DETAILS USING STRUCTURE
 Aim:
 The aim of this program is to dynamically allocate memory to store information about multiple subjects (name and marks), input the details for each subject, and then display the stored information. Finally, it frees the allocated memory to prevent memory leaks.
 
-Algorithm:
+ Algorithm:
 1.Input the number of subjects.
 
 2.Read the integer value n from the user, which represents the number of subjects.
@@ -185,22 +259,43 @@ Algorithm:
 
 13.End the program by returning 0.
 
-Program:
+ Program:
+~~~
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-//type your code here
+typedef struct {
+    char subject[50];
+    int marks;
+}Student;
 
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    Student *students = (Student *)malloc(n * sizeof(Student));
+
+    for (int i = 0; i < n; i++) {
+        scanf("%s", students[i].subject);
+        scanf("%d", &students[i].marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%s  %d\n", students[i].subject, students[i].marks);
+    }
+
+    free(students);
+
+    return 0;
+}
+~~~
 
 
 
 Output:
 
+<img width="394" height="266" alt="725357634-1ef6f0ac-2c96-4203-925e-1aba3c054ef6" src="https://github.com/user-attachments/assets/96b9e646-2beb-4624-8a9e-2ab23594c8c2" />
 
-//paste your output here
-
-
-
-
-
-
-Result:
+  Result:
 Thus, the program is verified successfully
